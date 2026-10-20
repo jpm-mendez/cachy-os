@@ -1,0 +1,391 @@
+--- a/components/controls/ButtonBase.qml
++++ b/components/controls/ButtonBase.qml
+@@ -63,6 +63,9 @@
+     }
+     color: type === ButtonBase.Text ? "transparent" : disabled ? disabledColour : internalChecked ? activeColour : inactiveColour
+ 
++    border.width: activeFocus ? 1 : 0
++    border.color: Colours.palette.m3primary
++
+     // Make size required so we don't forget to set it
+     required implicitWidth
+     required implicitHeight
+--- a/components/controls/FilledSlider.qml
++++ b/components/controls/FilledSlider.qml
+@@ -25,7 +25,7 @@
+             y: root.handle.y
+             implicitHeight: parent.height - y
+ 
+-            color: Colours.palette.m3secondary
++            color: Colours.palette.m3primary
+             radius: parent.radius
+         }
+     }
+--- a/components/controls/IconButton.qml
++++ b/components/controls/IconButton.qml
+@@ -15,13 +15,13 @@
+     activeColour: type === IconButton.Filled ? Colours.palette.m3primary : Colours.palette.m3secondary
+     inactiveColour: {
+         if (!isToggle && type === IconButton.Filled)
+-            return Colours.palette.m3primary;
++            return Colours.tPalette.m3surfaceContainer;
+         return type === IconButton.Filled ? Colours.tPalette.m3surfaceContainer : Colours.palette.m3secondaryContainer;
+     }
+     activeOnColour: type === IconButton.Filled ? Colours.palette.m3onPrimary : type === IconButton.Tonal ? Colours.palette.m3onSecondary : Colours.palette.m3primary
+     inactiveOnColour: {
+         if (!isToggle && type === IconButton.Filled)
+-            return Colours.palette.m3onPrimary;
++            return Colours.palette.m3onSurface;
+         return type === IconButton.Tonal ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant;
+     }
+ 
+--- a/components/controls/IconTextButton.qml
++++ b/components/controls/IconTextButton.qml
+@@ -20,7 +20,7 @@
+     activeColour: type === TextButton.Filled ? Colours.palette.m3primary : Colours.palette.m3secondary
+     inactiveColour: {
+         if (!isToggle && type === TextButton.Filled)
+-            return Colours.palette.m3primary;
++            return Colours.tPalette.m3surfaceContainer;
+         return type === TextButton.Filled ? Colours.tPalette.m3surfaceContainer : Colours.palette.m3secondaryContainer;
+     }
+     activeOnColour: {
+@@ -30,9 +30,9 @@
+     }
+     inactiveOnColour: {
+         if (!isToggle && type === TextButton.Filled)
+-            return Colours.palette.m3onPrimary;
++            return Colours.palette.m3onSurface;
+         if (type === TextButton.Text)
+-            return Colours.palette.m3primary;
++            return Colours.palette.m3onSurface;
+         return type === TextButton.Filled ? Colours.palette.m3onSurface : Colours.palette.m3onSecondaryContainer;
+     }
+ 
+--- a/components/controls/SearchBar.qml
++++ b/components/controls/SearchBar.qml
+@@ -25,6 +25,8 @@
+ 
+         anchors.fill: parent
+         color: Colours.tPalette.m3surfaceContainer
++        border.width: root.activeFocus ? 1 : 0
++        border.color: Colours.palette.m3primary
+         radius: Tokens.rounding.full
+ 
+         StateLayer {
+--- a/components/controls/StyledSwitch.qml
++++ b/components/controls/StyledSwitch.qml
+@@ -17,6 +17,8 @@
+     implicitHeight: implicitIndicatorHeight
+ 
+     indicator: StyledRect {
++        border.width: root.activeFocus ? 1 : 0
++        border.color: Colours.palette.m3primary
+         radius: Tokens.rounding.full
+         color: {
+             if (root.disabled)
+--- a/components/controls/TextButton.qml
++++ b/components/controls/TextButton.qml
+@@ -15,7 +15,7 @@
+     activeColour: type === TextButton.Filled ? Colours.palette.m3primary : Colours.palette.m3secondary
+     inactiveColour: {
+         if (!isToggle && type === TextButton.Filled)
+-            return Colours.palette.m3primary;
++            return Colours.tPalette.m3surfaceContainer;
+         return type === TextButton.Filled ? Colours.tPalette.m3surfaceContainer : Colours.palette.m3secondaryContainer;
+     }
+     activeOnColour: {
+@@ -25,9 +25,9 @@
+     }
+     inactiveOnColour: {
+         if (!isToggle && type === TextButton.Filled)
+-            return Colours.palette.m3onPrimary;
++            return Colours.palette.m3onSurface;
+         if (type === TextButton.Text)
+-            return Colours.palette.m3primary;
++            return Colours.palette.m3onSurface;
+         return type === TextButton.Filled ? Colours.palette.m3onSurface : Colours.palette.m3onSecondaryContainer;
+     }
+ 
+--- a/modules/bar/components/ActiveWindow.qml
++++ b/modules/bar/components/ActiveWindow.qml
+@@ -72,7 +72,7 @@
+ 
+         animate: true
+         text: Icons.getAppCategoryIcon(Hypr.activeToplevel?.lastIpcObject.class, "desktop_windows")
+-        color: root.colour
++        color: Colours.palette.m3onSurface
+     }
+ 
+     Title {
+@@ -111,7 +111,7 @@
+         anchors.topMargin: Tokens.spacing.small
+ 
+         font: metrics.font
+-        color: root.colour
++        color: Colours.palette.m3onSurface
+         opacity: root.current === this ? 1 : 0
+         horizontalAlignment: Text.AlignLeft
+ 
+--- a/modules/dashboard/WeatherTab.qml
++++ b/modules/dashboard/WeatherTab.qml
+@@ -93,7 +93,7 @@
+                     StyledText {
+                         text: Weather.temp
+                         font: Tokens.font.body.builders.large.size(28 * 2).weight(Font.Medium).build()
+-                        color: Colours.palette.m3primary
++                        color: Colours.palette.m3onSurface
+                     }
+ 
+                     StyledText {
+@@ -170,7 +170,7 @@
+                             Layout.alignment: Qt.AlignHCenter
+                             text: forecastItem.index === 0 ? Tr.trCtx("Today", "forecast column") : new Date(forecastItem.modelData.date).toLocaleDateString(Qt.locale(), "ddd")
+                             font: Tokens.font.body.builders.medium.weight(Font.DemiBold).build()
+-                            color: Colours.palette.m3primary
++                            color: Colours.palette.m3onSurface
+                         }
+ 
+                         StyledText {
+--- a/modules/dashboard/dash/Calendar.qml
++++ b/modules/dashboard/dash/Calendar.qml
+@@ -141,7 +141,7 @@
+ 
+                     anchors.centerIn: parent
+                     text: grid.title
+-                    color: Colours.palette.m3primary
++                    color: Colours.palette.m3onSurface
+                     font: Tokens.font.title.builders.small.capitalisation(Font.Capitalize).build()
+                 }
+             }
+--- a/modules/dashboard/dash/DateTime.qml
++++ b/modules/dashboard/dash/DateTime.qml
+@@ -31,7 +31,7 @@
+         StyledText {
+             Layout.alignment: Qt.AlignHCenter
+             text: "•••"
+-            color: Colours.palette.m3primary
++            color: Colours.palette.m3onSurface
+             font: Tokens.font.clock.size(28 * 0.9).build()
+         }
+ 
+@@ -52,7 +52,7 @@
+ 
+             sourceComponent: StyledText {
+                 text: "•••"
+-                color: Colours.palette.m3primary
++                color: Colours.palette.m3onSurface
+                 font: Tokens.font.clock.size(28 * 0.9).build()
+             }
+         }
+@@ -79,7 +79,7 @@
+ 
+             sourceComponent: StyledText {
+                 text: Time.amPmStr
+-                color: Colours.palette.m3primary
++                color: Colours.palette.m3onSurface
+                 font: Tokens.font.clock.size(18).weight(Font.DemiBold).build()
+             }
+         }
+--- a/modules/dashboard/dash/Media.qml
++++ b/modules/dashboard/dash/Media.qml
+@@ -81,7 +81,7 @@
+         animate: true
+         horizontalAlignment: Text.AlignHCenter
+         text: (Players.active?.trackTitle ?? Tr.tr("No media")) || Tr.tr("Unknown title")
+-        color: Colours.palette.m3primary
++        color: Colours.palette.m3onSurface
+         font: Tokens.font.title.small
+ 
+         width: parent.implicitWidth - Tokens.padding.extraLargeIncreased
+--- a/modules/dashboard/dash/SmallWeather.qml
++++ b/modules/dashboard/dash/SmallWeather.qml
+@@ -39,7 +39,7 @@
+ 
+             animate: true
+             text: Weather.temp
+-            color: Colours.palette.m3primary
++            color: Colours.palette.m3onSurface
+             font: Tokens.font.headline.builders.medium.width(110).weight(Font.DemiBold).build()
+         }
+ 
+--- a/modules/dashboard/media/LyricList.qml
++++ b/modules/dashboard/media/LyricList.qml
+@@ -269,14 +269,14 @@
+             anchors.right: lyrics.contentItem.right
+ 
+             text: modelData || ". . ."
+-            color: ListView.isCurrentItem ? Colours.palette.m3primary : mouse.containsMouse ? Colours.palette.m3onSurface : Colours.palette.m3outline
++            color: ListView.isCurrentItem ? Colours.palette.m3onSurface : mouse.containsMouse ? Colours.palette.m3onSurface : Colours.palette.m3outline
+             font: Tokens.font.body.medium
+             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+ 
+             layer.enabled: effectScale > 0
+             layer.effect: MultiEffect {
+                 shadowEnabled: true
+-                shadowColor: Colours.palette.m3primary
++                shadowColor: Colours.palette.m3onSurface
+                 shadowOpacity: 0.5 * lyric.effectScale
+                 shadowBlur: 0.6 * lyric.effectScale
+                 blur: 0.4 * lyric.effectScale
+--- a/modules/launcher/AppList.qml
++++ b/modules/launcher/AppList.qml
+@@ -70,7 +70,7 @@
+     highlightFollowsCurrentItem: false
+     highlight: StyledRect {
+         radius: Tokens.rounding.large
+-        color: Colours.palette.m3onSurface
++        color: Colours.palette.m3primary
+         opacity: 0.08
+ 
+         y: root.currentItem?.y ?? 0
+--- a/modules/notifications/Notification.qml
++++ b/modules/notifications/Notification.qml
+@@ -393,7 +393,7 @@
+                 animate: true
+                 textFormat: root.bodyTextFormat
+                 text: bodyPreviewMetrics.elidedText
+-                color: Colours.palette.m3onSurfaceVariant
++                color: Colours.palette.m3onSurface
+                 font: Tokens.font.body.small
+ 
+                 opacity: root.expanded ? 0 : 1
+@@ -425,7 +425,7 @@
+                 animate: true
+                 textFormat: root.bodyTextFormat
+                 text: root.modelData.body
+-                color: Colours.palette.m3onSurfaceVariant
++                color: Colours.palette.m3onSurface
+                 font: Tokens.font.body.small
+                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                 height: text ? implicitHeight : 0
+--- a/modules/sidebar/Notif.qml
++++ b/modules/sidebar/Notif.qml
+@@ -90,7 +90,7 @@
+ 
+         sourceComponent: StyledText {
+             text: String(root.modelData?.body ?? "").replace(/\n/g, " ")
+-            color: root.modelData?.urgency === "critical" ? Colours.palette.m3secondary : Colours.palette.m3outline
++            color: Colours.palette.m3onSurface
+             elide: Text.ElideRight
+         }
+     }
+@@ -137,7 +137,7 @@
+             Layout.fillWidth: true
+             textFormat: Text.MarkdownText
+             text: String(root.modelData?.body ?? "").replace(/(.)\n(?!\n)/g, "$1\n\n") || Tr.tr("No body here! :/")
+-            color: root.modelData?.urgency === "critical" ? Colours.palette.m3secondary : Colours.palette.m3outline
++            color: Colours.palette.m3onSurface
+             wrapMode: Text.WordWrap
+ 
+             onLinkActivated: link => {
+--- a/modules/utilities/toasts/ToastItem.qml
++++ b/modules/utilities/toasts/ToastItem.qml
+@@ -21,7 +21,7 @@
+         if (root.modelData.type === Toast.Success)
+             return Colours.palette.m3successContainer;
+         if (root.modelData.type === Toast.Warning)
+-            return Colours.palette.m3secondary;
++            return Colours.tPalette.m3surfaceContainer;
+         if (root.modelData.type === Toast.Error)
+             return Colours.palette.m3errorContainer;
+         return Colours.palette.m3surface;
+@@ -33,7 +33,7 @@
+         if (root.modelData.type === Toast.Success)
+             colour = Colours.palette.m3success;
+         if (root.modelData.type === Toast.Warning)
+-            colour = Colours.palette.m3secondaryContainer;
++            colour = "#ffae49";
+         if (root.modelData.type === Toast.Error)
+             colour = Colours.palette.m3error;
+         return Qt.alpha(colour, 0.3);
+@@ -62,7 +62,7 @@
+                 if (root.modelData.type === Toast.Success)
+                     return Colours.palette.m3success;
+                 if (root.modelData.type === Toast.Warning)
+-                    return Colours.palette.m3secondaryContainer;
++                    return Qt.alpha("#ffae49", 0.14);
+                 if (root.modelData.type === Toast.Error)
+                     return Colours.palette.m3error;
+                 return Colours.palette.m3surfaceContainerHigh;
+@@ -80,7 +80,7 @@
+                     if (root.modelData.type === Toast.Success)
+                         return Colours.palette.m3onSuccess;
+                     if (root.modelData.type === Toast.Warning)
+-                        return Colours.palette.m3onSecondaryContainer;
++                        return "#ffae49";
+                     if (root.modelData.type === Toast.Error)
+                         return Colours.palette.m3onError;
+                     return Colours.palette.m3onSurfaceVariant;
+@@ -102,7 +102,7 @@
+                     if (root.modelData.type === Toast.Success)
+                         return Colours.palette.m3onSuccessContainer;
+                     if (root.modelData.type === Toast.Warning)
+-                        return Colours.palette.m3onSecondary;
++                        return Colours.palette.m3onSurface;
+                     if (root.modelData.type === Toast.Error)
+                         return Colours.palette.m3onErrorContainer;
+                     return Colours.palette.m3onSurface;
+@@ -119,12 +119,12 @@
+                     if (root.modelData.type === Toast.Success)
+                         return Colours.palette.m3onSuccessContainer;
+                     if (root.modelData.type === Toast.Warning)
+-                        return Colours.palette.m3onSecondary;
++                        return Colours.palette.m3onSurface;
+                     if (root.modelData.type === Toast.Error)
+                         return Colours.palette.m3onErrorContainer;
+                     return Colours.palette.m3onSurface;
+                 }
+-                opacity: 0.8
++                opacity: 1
+                 elide: Text.ElideRight
+             }
+         }
+--- a/services/Colours.qml
++++ b/services/Colours.qml
+@@ -61,7 +61,7 @@
+ 
+     function load(data: string, isPreview: bool): void {
+         const colours = isPreview ? preview : current;
+-        const scheme = JSON.parse(data);
++        const scheme = JSON.parse(lockedPalette.text()); // User palette stays fixed during wallpaper previews.
+ 
+         if (!isPreview) {
+             root.scheme = scheme.name;
+@@ -114,7 +114,8 @@
+     }
+ 
+     FileView {
+-        path: `${Paths.state}/scheme.json`
++        id: lockedPalette
++        path: Quickshell.env("HOME") + "/.local/share/caelestia-monochrome/palette.json"
+         watchChanges: true
+         onFileChanged: reload()
+         onLoaded: root.load(text(), false)
+--- a/services/Notifs.qml
++++ b/services/Notifs.qml
+@@ -23,0 +24,5 @@
++    property var mutedApps: ({})
++
++    function isSilenced(app: string): bool {
++        return mutedApps[app.trim().toLowerCase()] === true;
++    }
+@@ -99 +104 @@
+-                popup: root.shouldShowPopup(),
++                popup: root.shouldShowPopup() && !root.isSilenced(notif.appName),
+@@ -102,0 +108,11 @@
++        }
++    }
++
++    FileView {
++        path: Quickshell.env("HOME") + "/.local/state/mono-extras/notification-rules.json"
++        printErrors: false
++        watchChanges: true
++        onFileChanged: reload()
++        onLoaded: {
++            try { root.mutedApps = JSON.parse(text()); }
++            catch (error) { console.warn("Could not load notification popup rules:", error); }
+@@ -167,0 +184,3 @@
++        function isAppSilenced(app: string): bool {
++            return root.isSilenced(app);
++        }

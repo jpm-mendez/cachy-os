@@ -1,0 +1,9 @@
+[Unit]
+Description=Looping wallpaper for connected displays
+PartOf=amethyst-session.target graphical-session.target
+After=caelestia-shell.service
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/caelestia-desktop wallpaper-run
+Restart=on-failure
+RestartSec=5

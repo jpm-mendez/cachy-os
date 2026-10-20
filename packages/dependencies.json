@@ -1,0 +1,263 @@
+{
+  "core": [
+    {
+      "name": "hyprland",
+      "reason": "Lua compositor; working session is prerequisite",
+      "origin": "official"
+    },
+    {
+      "name": "kitty",
+      "reason": "terminal and on-demand window tools",
+      "origin": "official"
+    },
+    {
+      "name": "dolphin",
+      "reason": "file manager",
+      "origin": "official"
+    },
+    {
+      "name": "firefox",
+      "reason": "default portable browser choice",
+      "origin": "official"
+    },
+    {
+      "name": "pipewire",
+      "reason": "audio and screen-share transport",
+      "origin": "official"
+    },
+    {
+      "name": "pipewire-pulse",
+      "reason": "application audio compatibility",
+      "origin": "official"
+    },
+    {
+      "name": "wireplumber",
+      "reason": "one audio session manager",
+      "origin": "official"
+    },
+    {
+      "name": "xdg-desktop-portal",
+      "reason": "desktop portal broker",
+      "origin": "official"
+    },
+    {
+      "name": "xdg-desktop-portal-hyprland",
+      "reason": "screen capture portal",
+      "origin": "official"
+    },
+    {
+      "name": "xdg-desktop-portal-gtk",
+      "reason": "file chooser portal",
+      "origin": "official"
+    },
+    {
+      "name": "polkit-gnome",
+      "reason": "single session authentication agent",
+      "origin": "official"
+    },
+    {
+      "name": "gnome-keyring",
+      "reason": "secret portal provider",
+      "origin": "official"
+    },
+    {
+      "name": "wl-clipboard",
+      "reason": "clipboard transfer",
+      "origin": "official"
+    },
+    {
+      "name": "cliphist",
+      "reason": "Caelestia clipboard history",
+      "origin": "official"
+    },
+    {
+      "name": "fuzzel",
+      "reason": "command and desktop menus",
+      "origin": "official"
+    },
+    {
+      "name": "libnotify",
+      "reason": "desktop notifications",
+      "origin": "official"
+    },
+    {
+      "name": "grim",
+      "reason": "screenshots",
+      "origin": "official"
+    },
+    {
+      "name": "slurp",
+      "reason": "capture region selection",
+      "origin": "official"
+    },
+    {
+      "name": "swappy",
+      "reason": "screenshot annotation",
+      "origin": "official"
+    },
+    {
+      "name": "wf-recorder",
+      "reason": "recording shortcuts",
+      "origin": "official"
+    },
+    {
+      "name": "ffmpeg",
+      "reason": "recording encode/probe",
+      "origin": "official"
+    },
+    {
+      "name": "mpvpaper",
+      "reason": "wallpaper backend",
+      "origin": "official"
+    },
+    {
+      "name": "btop",
+      "reason": "on-demand process view",
+      "origin": "official"
+    },
+    {
+      "name": "cava",
+      "reason": "on-demand audio visualization",
+      "origin": "official"
+    },
+    {
+      "name": "fastfetch",
+      "reason": "on-demand system information",
+      "origin": "official"
+    },
+    {
+      "name": "less",
+      "reason": "shortcut help",
+      "origin": "official"
+    },
+    {
+      "name": "pavucontrol",
+      "reason": "audio routing UI",
+      "origin": "official"
+    },
+    {
+      "name": "gammastep",
+      "reason": "manual night light",
+      "origin": "official"
+    },
+    {
+      "name": "gnome-text-editor",
+      "reason": "retained text-editor shortcut",
+      "origin": "official"
+    },
+    {
+      "name": "gnome-calculator",
+      "reason": "retained calculator shortcut",
+      "origin": "official"
+    },
+    {
+      "name": "patch",
+      "reason": "reviewed Caelestia source patch",
+      "origin": "official"
+    },
+    {
+      "name": "caelestia-shell",
+      "reason": "Caelestia 2.5.0 including native QML plugin",
+      "origin": "AUR"
+    },
+    {
+      "name": "caelestia-cli",
+      "reason": "Caelestia shell IPC and clipboard tools",
+      "origin": "AUR"
+    },
+    {
+      "name": "quickshell-git",
+      "reason": "compatible Quickshell runtime",
+      "origin": "AUR"
+    },
+    {
+      "name": "qt6-m3shapes-git",
+      "reason": "Caelestia native shapes module",
+      "origin": "AUR"
+    },
+    {
+      "name": "qt6ct",
+      "reason": "Qt6 palette and platform integration",
+      "origin": "official"
+    },
+    {
+      "name": "breeze-icons",
+      "reason": "portable Qt application icons",
+      "origin": "official"
+    },
+    {
+      "name": "adw-gtk-theme",
+      "reason": "GTK dark appearance",
+      "origin": "official"
+    },
+    {
+      "name": "gtk3",
+      "reason": "gtk-launch for desktop entries and browser shortcuts",
+      "origin": "official"
+    },
+    {
+      "name": "pacman-contrib",
+      "reason": "read-only checkupdates command for the control center",
+      "origin": "official"
+    },
+    {
+      "name": "brightnessctl",
+      "reason": "built-in display brightness where supported",
+      "origin": "official"
+    },
+    {
+      "name": "bibata-cursor-theme",
+      "reason": "Bibata Modern Ice cursor assets from CachyOS",
+      "origin": "official"
+    },
+    {
+      "name": "libcava",
+      "reason": "Caelestia audio capture library built against current system dependencies",
+      "origin": "AUR"
+    }
+  ],
+  "dev-cp": [
+    {
+      "name": "gcc",
+      "reason": "g++ C++23 and C17 toolchain",
+      "origin": "official"
+    },
+    {
+      "name": "gdb",
+      "reason": "C++ debugger",
+      "origin": "official"
+    },
+    {
+      "name": "clang",
+      "reason": "clang-format for C/C++",
+      "origin": "official"
+    },
+    {
+      "name": "python",
+      "reason": "CPython runner and Python solutions",
+      "origin": "official"
+    },
+    {
+      "name": "jdk21-openjdk",
+      "reason": "Java 21 solution compiler/runtime",
+      "origin": "official"
+    }
+  ],
+  "flatpak": [
+    {
+      "name": "flatpak",
+      "reason": "sandboxed user apps",
+      "origin": "official"
+    },
+    {
+      "name": "discover",
+      "reason": "Flatpak software center; restricted launcher",
+      "origin": "official"
+    },
+    {
+      "name": "plasma-integration",
+      "reason": "KDE Qt platform theme for Discover dark palette",
+      "origin": "official"
+    }
+  ]
+}

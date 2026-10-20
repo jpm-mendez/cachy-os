@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.build/
+.toolchains/
+private/
+*.log
+*.raw.mp4
+handoff-source.bundle
+CODEX_RETURN.md
+/amethyst-laptop-*.tar.gz

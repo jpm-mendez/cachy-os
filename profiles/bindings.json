@@ -1,0 +1,442 @@
+[
+  {
+    "keys": "SUPER_L",
+    "description": "Mono: Arm left-Super tap"
+  },
+  {
+    "keys": "SUPER + SUPER_L",
+    "description": "Mono: Super tap → sidebar (no Kona pin state)"
+  },
+  {
+    "keys": "SUPER + Return",
+    "description": "Mono: Terminal"
+  },
+  {
+    "keys": "ALT + Return",
+    "description": "Mono: Terminal"
+  },
+  {
+    "keys": "SUPER + SHIFT + Return",
+    "description": "Mono: Dashboard"
+  },
+  {
+    "keys": "SUPER + Space",
+    "description": "Native Caelestia application launcher"
+  },
+  {
+    "keys": "SUPER + W",
+    "description": "Native Caelestia application launcher"
+  },
+  {
+    "keys": "SUPER + E",
+    "description": "Mono: File manager"
+  },
+  {
+    "keys": "SUPER + B",
+    "description": "Mono: Default browser desktop entry"
+  },
+  {
+    "keys": "SUPER + Q",
+    "description": "Mono: Close window"
+  },
+  {
+    "keys": "ALT + F4",
+    "description": "Mono: Close window"
+  },
+  {
+    "keys": "SUPER + F",
+    "description": "Mono: Fullscreen"
+  },
+  {
+    "keys": "SUPER + SHIFT + Space",
+    "description": "Mono: Floating toggle"
+  },
+  {
+    "keys": "SUPER + P",
+    "description": "Mono: Pseudotile"
+  },
+  {
+    "keys": "SUPER + J",
+    "description": "Mono: Toggle split"
+  },
+  {
+    "keys": "ALT + Tab",
+    "description": "Visual window switcher: next"
+  },
+  {
+    "keys": "ALT + SHIFT + Tab",
+    "description": "Visual window switcher: previous"
+  },
+  {
+    "keys": "SUPER + R",
+    "description": "Mono: Run command"
+  },
+  {
+    "keys": "SUPER + L",
+    "description": "Mono: Caelestia lock"
+  },
+  {
+    "keys": "SUPER + CTRL + L",
+    "description": "Mono: Caelestia lock"
+  },
+  {
+    "keys": "SUPER + D",
+    "description": "Gather visible apps from all monitors to preferred output / restore"
+  },
+  {
+    "keys": "SUPER + M",
+    "description": "Mono: Show desktop / recover prior visible windows"
+  },
+  {
+    "keys": "SUPER + SHIFT + D",
+    "description": "Mono: On-demand process/info/visualizer workspace"
+  },
+  {
+    "keys": "SUPER + H",
+    "description": "Mono: Minimize just active window"
+  },
+  {
+    "keys": "CTRL + H",
+    "description": "Mono: Global minimize (intentionally overrides app Ctrl+H)"
+  },
+  {
+    "keys": "SUPER + SHIFT + H",
+    "description": "Mono: Restore any tagged minimized window (not LIFO)"
+  },
+  {
+    "keys": "SUPER + Tab",
+    "description": "Visual workspace overview"
+  },
+  {
+    "keys": "SUPER + I",
+    "description": "Mono: Settings"
+  },
+  {
+    "keys": "SUPER + CTRL + I",
+    "description": "Mono: Settings"
+  },
+  {
+    "keys": "SUPER + SHIFT + A",
+    "description": "Mono: Audio output devices / mixer"
+  },
+  {
+    "keys": "SUPER + CTRL + A",
+    "description": "Mono: Per-application audio mixer"
+  },
+  {
+    "keys": "SUPER + CTRL + Space",
+    "description": "Mono: Notifications/control center"
+  },
+  {
+    "keys": "SUPER + CTRL + D",
+    "description": "Mono: Notifications/control center"
+  },
+  {
+    "keys": "SUPER + N",
+    "description": "Mono: Notifications/control center"
+  },
+  {
+    "keys": "SUPER + F1",
+    "description": "Search keyboard shortcuts"
+  },
+  {
+    "keys": "SUPER + SHIFT + W",
+    "description": "Wallpaper library"
+  },
+  {
+    "keys": "SUPER + C",
+    "description": "Mono: Quick settings"
+  },
+  {
+    "keys": "SUPER + G",
+    "description": "Mono: Current Caelestia visual gaming mode plus wallpaper pause"
+  },
+  {
+    "keys": "SUPER + U",
+    "description": "Mono: Read-only updates and recovery terminal"
+  },
+  {
+    "keys": "SUPER + Up",
+    "description": "Mono: Toggle maximize"
+  },
+  {
+    "keys": "SUPER + Down",
+    "description": "Mono: Unset maximize"
+  },
+  {
+    "keys": "SUPER + CTRL + Left",
+    "description": "Mono: Existing workspace e-1"
+  },
+  {
+    "keys": "SUPER + CTRL + Right",
+    "description": "Mono: Existing workspace e+1"
+  },
+  {
+    "keys": "SUPER + SHIFT + S",
+    "description": "Mono: Region screenshot with Swappy annotation"
+  },
+  {
+    "keys": "SHIFT + Print",
+    "description": "Mono: Region screenshot with Swappy annotation"
+  },
+  {
+    "keys": "SUPER + SHIFT + R",
+    "description": "Mono: Toggle region recording"
+  },
+  {
+    "keys": "SUPER + CTRL + SHIFT + R",
+    "description": "Mono: Toggle focused-output recording"
+  },
+  {
+    "keys": "CTRL + SHIFT + Escape",
+    "description": "Mono: Task manager"
+  },
+  {
+    "keys": "CTRL + ALT + Delete",
+    "description": "Mono: Session confirmation UI (no immediate action)"
+  },
+  {
+    "keys": "SUPER + Escape",
+    "description": "Mono: Session confirmation UI (no immediate action)"
+  },
+  {
+    "keys": "SUPER + X",
+    "description": "Mono: Desktop menu forced open"
+  },
+  {
+    "keys": "CTRL + mouse:273",
+    "description": "Mono: Desktop-only context menu; clicks pass to applications"
+  },
+  {
+    "keys": "SUPER + SHIFT + N",
+    "description": "Mono: Manual warm 4000K / reset night light"
+  },
+  {
+    "keys": "SUPER + V",
+    "description": "Mono: Clipboard history"
+  },
+  {
+    "keys": "SUPER + CTRL + S",
+    "description": "Mono: Manual supported-app layout snapshot"
+  },
+  {
+    "keys": "SUPER + CTRL + SHIFT + S",
+    "description": "Mono: Manual supported-app restore (no startup automation)"
+  },
+  {
+    "keys": "SUPER + Left",
+    "description": "Mono: Directional focus"
+  },
+  {
+    "keys": "SUPER + SHIFT + Left",
+    "description": "Mono: Detach and move active window"
+  },
+  {
+    "keys": "SUPER + Right",
+    "description": "Mono: Directional focus"
+  },
+  {
+    "keys": "SUPER + SHIFT + Right",
+    "description": "Mono: Detach and move active window"
+  },
+  {
+    "keys": "SUPER + 1",
+    "description": "Mono: Workspace 1"
+  },
+  {
+    "keys": "SUPER + SHIFT + 1",
+    "description": "Mono: Move just active window to 1, follow=true"
+  },
+  {
+    "keys": "SUPER + 2",
+    "description": "Mono: Workspace 2"
+  },
+  {
+    "keys": "SUPER + SHIFT + 2",
+    "description": "Mono: Move just active window to 2, follow=true"
+  },
+  {
+    "keys": "SUPER + 3",
+    "description": "Mono: Workspace 3"
+  },
+  {
+    "keys": "SUPER + SHIFT + 3",
+    "description": "Mono: Move just active window to 3, follow=true"
+  },
+  {
+    "keys": "SUPER + 4",
+    "description": "Mono: Workspace 4"
+  },
+  {
+    "keys": "SUPER + SHIFT + 4",
+    "description": "Mono: Move just active window to 4, follow=true"
+  },
+  {
+    "keys": "SUPER + 5",
+    "description": "Mono: Workspace 5"
+  },
+  {
+    "keys": "SUPER + SHIFT + 5",
+    "description": "Mono: Move just active window to 5, follow=true"
+  },
+  {
+    "keys": "SUPER + 6",
+    "description": "Mono: Workspace 6"
+  },
+  {
+    "keys": "SUPER + SHIFT + 6",
+    "description": "Mono: Move just active window to 6, follow=true"
+  },
+  {
+    "keys": "SUPER + 7",
+    "description": "Mono: Workspace 7"
+  },
+  {
+    "keys": "SUPER + SHIFT + 7",
+    "description": "Mono: Move just active window to 7, follow=true"
+  },
+  {
+    "keys": "SUPER + 8",
+    "description": "Mono: Workspace 8"
+  },
+  {
+    "keys": "SUPER + SHIFT + 8",
+    "description": "Mono: Move just active window to 8, follow=true"
+  },
+  {
+    "keys": "SUPER + 9",
+    "description": "Mono: Workspace 9"
+  },
+  {
+    "keys": "SUPER + SHIFT + 9",
+    "description": "Mono: Move just active window to 9, follow=true"
+  },
+  {
+    "keys": "SUPER + 0",
+    "description": "Mono: Workspace 10"
+  },
+  {
+    "keys": "SUPER + SHIFT + 0",
+    "description": "Mono: Move just active window to 10, follow=true"
+  },
+  {
+    "keys": "SUPER + Grave",
+    "description": "Mono: Single scratch terminal toggle"
+  },
+  {
+    "keys": "SUPER + SHIFT + Grave",
+    "description": "Mono: Move to scratch"
+  },
+  {
+    "keys": "SUPER + mouse_down",
+    "description": "Mono: Existing workspace e+1"
+  },
+  {
+    "keys": "SUPER + mouse_up",
+    "description": "Mono: Existing workspace e-1"
+  },
+  {
+    "keys": "SUPER + mouse:272",
+    "description": "Mono: Independent mouse drag"
+  },
+  {
+    "keys": "SUPER + mouse:273",
+    "description": "Mono: Independent mouse resize"
+  },
+  {
+    "keys": "ALT + mouse:272",
+    "description": "Mono: Independent mouse drag"
+  },
+  {
+    "keys": "ALT + mouse:273",
+    "description": "Mono: Independent mouse resize"
+  },
+  {
+    "keys": "XF86AudioRaiseVolume",
+    "description": "Mono: XF86AudioRaiseVolume"
+  },
+  {
+    "keys": "XF86AudioLowerVolume",
+    "description": "Mono: XF86AudioLowerVolume"
+  },
+  {
+    "keys": "XF86AudioMute",
+    "description": "Mono: XF86AudioMute"
+  },
+  {
+    "keys": "XF86AudioMicMute",
+    "description": "Mono: XF86AudioMicMute"
+  },
+  {
+    "keys": "XF86MonBrightnessUp",
+    "description": "Mono: XF86MonBrightnessUp"
+  },
+  {
+    "keys": "XF86MonBrightnessDown",
+    "description": "Mono: XF86MonBrightnessDown"
+  },
+  {
+    "keys": "XF86AudioNext",
+    "description": "Mono: XF86AudioNext"
+  },
+  {
+    "keys": "XF86AudioPause",
+    "description": "Mono: XF86AudioPause"
+  },
+  {
+    "keys": "XF86AudioPlay",
+    "description": "Mono: XF86AudioPlay"
+  },
+  {
+    "keys": "XF86AudioPrev",
+    "description": "Mono: XF86AudioPrev"
+  },
+  {
+    "keys": "Print",
+    "description": "Mono: Full screenshot"
+  },
+  {
+    "keys": "SUPER + T",
+    "description": "Mono: Retained text editor"
+  },
+  {
+    "keys": "SUPER + period",
+    "description": "Mono: Retained emoji picker"
+  },
+  {
+    "keys": "XF86Calculator",
+    "description": "Mono: Retained calculator key"
+  },
+  {
+    "keys": "Alt_L",
+    "description": "Accept visual window selection on Alt release"
+  },
+  {
+    "keys": "Alt_R",
+    "description": "Accept visual window selection on Alt release"
+  },
+  {
+    "keys": "SUPER + CTRL + Tab",
+    "description": "Search open windows"
+  },
+  {
+    "keys": "SUPER + CTRL + Return",
+    "description": "Caelestia desktop controls"
+  },
+  {
+    "keys": "SUPER + ALT + I",
+    "description": "Toggle keep awake"
+  },
+  {
+    "keys": "SUPER + ALT + V",
+    "description": "Cycle audio output"
+  },
+  {
+    "keys": "SUPER + SHIFT + U",
+    "description": "Open software and updates"
+  },
+  {
+    "keys": "SUPER + SHIFT + V",
+    "description": "Graphical clipboard and emoji picker"
+  }
+]

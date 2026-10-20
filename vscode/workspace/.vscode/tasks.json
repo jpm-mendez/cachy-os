@@ -1,0 +1,566 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CP: Build",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "build",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "CP: Run input",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "run",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false,
+        "focus": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Run interactive",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "run",
+        "--interactive",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false,
+        "focus": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Samples",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "test",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Sanitize samples",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "test",
+        "--mode",
+        "sanitize",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: C++20 build",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "build",
+        "--std",
+        "c++20",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: C++17 build",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "build",
+        "--std",
+        "c++17",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: GNU++23 build",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "build",
+        "--std",
+        "gnu++23",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Java 17 build",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "build",
+        "--java-release",
+        "17",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: PyPy input",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "run",
+        "--python",
+        "pypy3",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Doctor",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "doctor"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Select problem",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "select",
+        "${input:problem}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: New problem",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "new",
+        "${input:newId}",
+        "--lang",
+        "${input:language}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Debug C++ build",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "build",
+        "--mode",
+        "debug",
+        "--expect",
+        "cpp",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Debug Java build",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "build",
+        "--mode",
+        "debug",
+        "--expect",
+        "java",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Debug Python build",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "build",
+        "--mode",
+        "debug",
+        "--expect",
+        "python",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Copy submission",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "copy",
+        "--context",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Stress demo",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "stress-demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Verify tools",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/verify.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CP: Demonstrate sanitizer (expected failure)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/cpw.py",
+        "run",
+        "${workspaceFolder}/fixtures/invalid-access.cpp",
+        "--mode",
+        "sanitize"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "problem",
+      "type": "promptString",
+      "description": "Absolute problem directory or source path (explicit selection)"
+    },
+    {
+      "id": "newId",
+      "type": "promptString",
+      "description": "New problem ID (never overwrites)"
+    },
+    {
+      "id": "language",
+      "type": "pickString",
+      "description": "Language",
+      "options": [
+        "cpp",
+        "c",
+        "python",
+        "java",
+        "rust",
+        "go",
+        "js",
+        "ts"
+      ],
+      "default": "cpp"
+    }
+  ]
+}
