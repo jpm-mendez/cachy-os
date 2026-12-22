@@ -1,6 +1,6 @@
 <a href="https://jpm-mendez.github.io/cachy-os/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/banner/cachy-os-banner-still.webp"><img src="assets/banner/cachy-os-banner-nod.webp" alt="CachyOS dotfiles" width="100%"></picture></a>
 
-# CachyOS Dotfiles
+
 
 A minimal monochrome Hyprland desktop built around **Caelestia Shell**, featuring a native `1920×1080` monochrome wallpaper, switchable accent colors, and keyboard-driven navigation.
 
