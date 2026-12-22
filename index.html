@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CachyOS Dotfiles — John Paulo Mendez</title>
-  <meta name="description" content="Monochrome Hyprland + Caelestia dotfiles by John Paulo Mendez (jpm-mendez), featuring live captures, demo recording, and keyboard-driven workflows." />
+  <meta name="description" content="Monochrome Hyprland + Caelestia dotfiles by John Paulo Mendez (jpm-mendez), featuring live captures, full walkthrough recording, and install/rollback docs." />
   <style>
     :root {
       --bg: #050507;
@@ -16,7 +16,7 @@
       --accent: #b86bff;
       --accent-soft: rgba(184, 107, 255, 0.16);
       --radius: 18px;
-      --max: 1120px;
+      --max: 1140px;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -29,6 +29,14 @@
       scroll-behavior: smooth;
     }
     a { color: inherit; text-decoration: none; }
+    code {
+      font-family: "JetBrainsMono Nerd Font", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
     .wrap {
       width: min(100% - 32px, var(--max));
       margin: 0 auto;
@@ -38,7 +46,7 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(5, 5, 7, 0.72);
+      background: rgba(5, 5, 7, 0.76);
       border-bottom: 1px solid var(--line);
     }
     .nav {
@@ -74,9 +82,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -91,9 +99,7 @@
       border-color: transparent;
       font-weight: 600;
     }
-    .hero {
-      padding: 36px 0 28px;
-    }
+    .hero { padding: 34px 0 24px; }
     .hero-card {
       border: 1px solid var(--line);
       border-radius: 22px;
@@ -101,11 +107,7 @@
       background: #000;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
     }
-    .hero-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+    .hero-card img { display: block; width: 100%; height: auto; }
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
@@ -120,17 +122,8 @@
       letter-spacing: -0.03em;
       line-height: 1.1;
     }
-    .hero-copy p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 62ch;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .hero-copy p { margin: 0; color: var(--muted); max-width: 64ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .swatches {
       display: flex;
       align-items: center;
@@ -140,11 +133,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
     }
-    .swatches span {
-      font-size: 12px;
-      color: var(--muted);
-      margin-right: 4px;
-    }
+    .swatches span { font-size: 12px; color: var(--muted); margin-right: 4px; }
     .swatch {
       width: 16px;
       height: 16px;
@@ -154,26 +143,17 @@
       transition: transform 0.15s ease;
     }
     .swatch:hover, .swatch.active { transform: scale(1.18); border-color: #fff; }
-    section {
-      padding: 44px 0 8px;
-    }
+    section { padding: 44px 0 8px; }
     .section-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 18px;
     }
-    .section-head h2 {
-      margin: 0;
-      font-size: 24px;
-      letter-spacing: -0.02em;
-    }
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .section-head h2 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
     .demo-frame {
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -181,10 +161,40 @@
       background: #000;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     }
-    .demo-frame video {
-      display: block;
-      width: 100%;
-      height: auto;
+    .demo-frame video { display: block; width: 100%; height: auto; }
+    .chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .chip strong { color: var(--text); font-weight: 500; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
     }
     .grid {
       display: grid;
@@ -192,6 +202,7 @@
       gap: 18px;
     }
     .shot {
+      margin: 0;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       overflow: hidden;
@@ -200,44 +211,59 @@
       transition: transform 0.18s ease, border-color 0.2s ease;
     }
     .shot:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .shot img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+    .shot.hidden { display: none; }
+    .shot img { display: block; width: 100%; height: auto; }
     .shot figcaption {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
       font-size: 14px;
+      gap: 10px;
     }
     .shot figcaption small { color: var(--muted); }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .arch-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .arch-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .arch-card p { margin: 0; font-size: 13px; color: var(--muted); }
     .keys-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 12px;
     }
     .key-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
     }
     kbd {
       font-family: "JetBrainsMono Nerd Font", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       padding: 4px 8px;
       border-radius: 8px;
       background: var(--surface-2);
       border: 1px solid var(--line);
       color: var(--text);
       white-space: nowrap;
+    }
+    .docs-stack {
+      display: grid;
+      gap: 14px;
     }
     .code-box {
       position: relative;
@@ -247,17 +273,24 @@
       padding: 18px 20px;
       overflow-x: auto;
     }
+    .code-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
     pre {
       margin: 0;
       font-family: "JetBrainsMono Nerd Font", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.65;
       color: #e6e9f2;
     }
-    .copy-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
+    .copy-btn { position: absolute; top: 14px; right: 14px; }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
     }
     footer {
       margin-top: 56px;
@@ -273,20 +306,23 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0, 0.92);
       display: none;
       align-items: center;
       justify-content: center;
+      flex-direction: column;
+      gap: 12px;
       padding: 24px;
       z-index: 100;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
       max-width: 100%;
-      max-height: 90vh;
+      max-height: 86vh;
       border-radius: 12px;
       border: 1px solid var(--line);
     }
+    .lightbox-cap { color: var(--muted); font-size: 13px; }
     @media (max-width: 760px) {
       .grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
@@ -298,8 +334,9 @@
     <div class="wrap nav">
       <a class="brand" href="#top"><span class="dot"></span> CachyOS Dotfiles</a>
       <nav class="nav-links">
-        <a href="#demo">Recording</a>
+        <a href="#demo">Walkthrough</a>
         <a href="#screenshots">Screenshots</a>
+        <a href="#stack">Stack</a>
         <a href="#shortcuts">Shortcuts</a>
         <a href="#install">Install</a>
       </nav>
@@ -312,14 +349,14 @@
       <div class="hero-card">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="media/cachy-os-banner-still.webp" />
-          <img src="media/cachy-os-banner.svg" alt="CachyOS dotfiles nodding banner by John Paulo Mendez" />
+          <img src="media/cachy-os-banner.svg" alt="CachyOS dotfiles" />
         </picture>
       </div>
 
       <div class="hero-meta">
         <div class="hero-copy">
           <h1>Monochrome Hyprland, live captured.</h1>
-          <p>A keyboard-driven Caelestia desktop by <strong>John Paulo Mendez</strong> (<code>jpm-mendez</code>) — running on Arch Linux with a native 1920×1080 monochrome wallpaper and accent switching.</p>
+          <p>A keyboard-driven <strong>Caelestia Shell</strong> desktop by <strong>John Paulo Mendez</strong> (<code>jpm-mendez</code>) — running on Arch Linux with a native <code>1920×1080</code> monochrome wallpaper, modular Quickshell overlays, and transaction-safe installs.</p>
         </div>
 
         <div class="actions">
@@ -331,88 +368,179 @@
             <button class="swatch" style="background:#6ee7b7" data-color="#6ee7b7" data-soft="rgba(110,231,183,0.15)" title="Mint"></button>
             <button class="swatch" style="background:#e5e7eb" data-color="#e5e7eb" data-soft="rgba(229,231,235,0.14)" title="Mono"></button>
           </div>
-          <a class="btn primary" href="#install">Get dotfiles</a>
+          <a class="btn primary" href="#install">Install guide</a>
         </div>
       </div>
     </section>
 
     <section id="demo">
       <div class="section-head">
-        <h2>Live Recording Demo</h2>
-        <p>Captured directly on 1920×1080 via <code>wf-recorder</code></p>
+        <h2>Full Walkthrough Recording</h2>
+        <p>Every tab, drawer, settings page, and the session menu — recorded live at <code>1920×1080</code> via <code>wf-recorder</code></p>
       </div>
       <div class="demo-frame">
         <video autoplay loop muted playsinline controls poster="media/desktop.png">
           <source src="media/demo.mp4" type="video/mp4" />
-          <img src="media/demo.webp" alt="Live screen recording demo" />
+          <img src="media/demo.webp" alt="Full live walkthrough demo" />
         </video>
+      </div>
+      <div class="chapters">
+        <span class="chip"><strong>1.</strong> Clean desktop</span>
+        <span class="chip"><strong>2.</strong> Dashboard</span>
+        <span class="chip"><strong>3.</strong> Media</span>
+        <span class="chip"><strong>4.</strong> Performance</span>
+        <span class="chip"><strong>5.</strong> Weather</span>
+        <span class="chip"><strong>6.</strong> Sidebar</span>
+        <span class="chip"><strong>7.</strong> Utilities</span>
+        <span class="chip"><strong>8.</strong> Launcher</span>
+        <span class="chip"><strong>9.</strong> Desktop controls</span>
+        <span class="chip"><strong>10.</strong> Nexus settings</span>
+        <span class="chip"><strong>11.</strong> Session / Shutdown</span>
       </div>
     </section>
 
     <section id="screenshots">
       <div class="section-head">
-        <h2>Screenshots</h2>
-        <p>Click any capture to inspect full size</p>
+        <div>
+          <h2>Screenshots</h2>
+          <p>Click any capture to inspect full size</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter screenshots">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="dashboard">Dashboard</button>
+          <button class="filter-btn" data-filter="panels">Panels</button>
+          <button class="filter-btn" data-filter="system">System</button>
+        </div>
       </div>
       <div class="grid">
-        <figure class="shot" data-full="media/desktop.png">
+        <figure class="shot" data-cat="system" data-full="media/desktop.png" data-title="Clean Desktop — native 1920×1080 monochrome wallpaper">
           <img src="media/desktop.png" alt="Clean desktop with native 1080p wallpaper" loading="lazy" />
-          <figcaption><span>Clean Desktop</span><small>1920×1080</small></figcaption>
+          <figcaption><span>Clean Desktop</span><small>1920×1080 · Left rail</small></figcaption>
         </figure>
-        <figure class="shot" data-full="media/dashboard.png">
-          <img src="media/dashboard.png" alt="Performance dashboard" loading="lazy" />
-          <figcaption><span>Performance Dashboard</span><small>Super + Shift + Enter</small></figcaption>
+        <figure class="shot" data-cat="dashboard" data-full="media/dashboard.png" data-title="Dashboard — Overview tab with clock, calendar, uptime, weather, and media card">
+          <img src="media/dashboard.png" alt="Dashboard overview tab" loading="lazy" />
+          <figcaption><span>Dashboard</span><small>Overview tab</small></figcaption>
         </figure>
-        <figure class="shot" data-full="media/sidebar.png">
+        <figure class="shot" data-cat="dashboard" data-full="media/media.png" data-title="Media — MPRIS playback controls, album visualizer, and lyrics">
+          <img src="media/media.png" alt="Media player tab" loading="lazy" />
+          <figcaption><span>Media</span><small>MPRIS &amp; lyrics</small></figcaption>
+        </figure>
+        <figure class="shot" data-cat="dashboard" data-full="media/performance.png" data-title="Performance — live CPU, GPU, storage, network, and memory gauges">
+          <img src="media/performance.png" alt="Performance monitor tab" loading="lazy" />
+          <figcaption><span>Performance</span><small>CPU · GPU · RAM · Net</small></figcaption>
+        </figure>
+        <figure class="shot" data-cat="dashboard" data-full="media/weather.png" data-title="Weather — current conditions, sunrise/sunset, and 7-day forecast">
+          <img src="media/weather.png" alt="Weather forecast tab" loading="lazy" />
+          <figcaption><span>Weather</span><small>7-day forecast</small></figcaption>
+        </figure>
+        <figure class="shot" data-cat="panels" data-full="media/sidebar.png" data-title="Sidebar — notifications, keep awake, screen recording, and quick toggles">
           <img src="media/sidebar.png" alt="Sidebar and quick toggles" loading="lazy" />
           <figcaption><span>Sidebar &amp; Quick Toggles</span><small>Super + N</small></figcaption>
         </figure>
-        <figure class="shot" data-full="media/launcher.png">
+        <figure class="shot" data-cat="panels" data-full="media/utilities.png" data-title="Utilities — side utility drawer with notifications and recorder">
+          <img src="media/utilities.png" alt="Utilities drawer" loading="lazy" />
+          <figcaption><span>Utilities Drawer</span><small>Notifications + tools</small></figcaption>
+        </figure>
+        <figure class="shot" data-cat="panels" data-full="media/launcher.png" data-title="Application Launcher — pinned favorites and command palette">
           <img src="media/launcher.png" alt="Application launcher" loading="lazy" />
           <figcaption><span>Application Launcher</span><small>Super + Space</small></figcaption>
         </figure>
+        <figure class="shot" data-cat="system" data-full="media/controls.png" data-title="Desktop Controls — system health, package updates, and top processes">
+          <img src="media/controls.png" alt="Desktop controls panel" loading="lazy" />
+          <figcaption><span>Desktop Controls</span><small>Super + Ctrl + Enter</small></figcaption>
+        </figure>
+        <figure class="shot" data-cat="system" data-full="media/settings.png" data-title="Nexus Settings — wallpaper & style, network, audio, panels, apps, and services">
+          <img src="media/settings.png" alt="Nexus settings window" loading="lazy" />
+          <figcaption><span>Nexus Settings</span><small>Super + I</small></figcaption>
+        </figure>
+        <figure class="shot" data-cat="system" data-full="media/session.png" data-title="Session / Shutdown Bar — logout, power off, suspend, and reboot actions">
+          <img src="media/session.png" alt="Session shutdown menu" loading="lazy" />
+          <figcaption><span>Session / Shutdown Bar</span><small>Super + Escape</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="section-head">
+        <h2>Architecture &amp; Stack</h2>
+        <p>Lightweight, modular services managed under <code>systemd --user</code></p>
+      </div>
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h3>Hyprland + Lua Config</h3>
+          <p>Window rules, animations, monitors (<code>amethyst-local.lua</code>), and keyboard bindings tuned for single-screen or multi-monitor setups.</p>
+        </div>
+        <div class="arch-card">
+          <h3>Caelestia Shell</h3>
+          <p>Left rail bar, 4-tab Dashboard (Overview, Media, Performance, Weather), Notification sidebar, Launcher, Nexus Settings, and Session bar.</p>
+        </div>
+        <div class="arch-card">
+          <h3>mono-extras &amp; mono-switcher</h3>
+          <p>Desktop widgets, quick control center (health, updates, processes), workspace overview, wallpaper library, and visual <code>Alt + Tab</code> switcher.</p>
+        </div>
+        <div class="arch-card">
+          <h3>mpvpaper Wallpaper Service</h3>
+          <p>Renders lossless PNG or looping MP4 wallpapers natively per monitor via <code>mono-wallpaper.service</code> with IPC switching.</p>
+        </div>
       </div>
     </section>
 
     <section id="shortcuts">
       <div class="section-head">
         <h2>Key Shortcuts</h2>
-        <p>Keyboard-first workflow defaults</p>
+        <p>Defaults from <code>~/.config/hypr/amethyst/binds.lua</code></p>
       </div>
       <div class="keys-grid">
-        <div class="key-card"><span>Dashboard</span><kbd>Super + Shift + Enter</kbd></div>
+        <div class="key-card"><span>Dashboard (4 tabs)</span><kbd>Super + Shift + Enter</kbd></div>
         <div class="key-card"><span>App Launcher</span><kbd>Super + Space</kbd></div>
         <div class="key-card"><span>Sidebar &amp; Toggles</span><kbd>Super + N</kbd></div>
+        <div class="key-card"><span>Nexus Settings</span><kbd>Super + I</kbd></div>
+        <div class="key-card"><span>Desktop Controls</span><kbd>Super + Ctrl + Enter</kbd></div>
+        <div class="key-card"><span>Session / Shutdown</span><kbd>Super + Escape</kbd></div>
         <div class="key-card"><span>Workspace Overview</span><kbd>Super + Tab</kbd></div>
         <div class="key-card"><span>Wallpaper Picker</span><kbd>Super + Shift + W</kbd></div>
-        <div class="key-card"><span>Shortcut Cheatsheet</span><kbd>Super + F1</kbd></div>
-        <div class="key-card"><span>Terminal</span><kbd>Super + Enter</kbd></div>
         <div class="key-card"><span>Window Switcher</span><kbd>Alt + Tab</kbd></div>
+        <div class="key-card"><span>Shortcut Cheatsheet</span><kbd>Super + F1</kbd></div>
+        <div class="key-card"><span>Terminal (kitty)</span><kbd>Super + Enter</kbd></div>
+        <div class="key-card"><span>File Manager (Dolphin)</span><kbd>Super + E</kbd></div>
       </div>
     </section>
 
     <section id="install">
       <div class="section-head">
-        <h2>Quick Install</h2>
-        <p>Clone and inspect the plan before applying</p>
+        <h2>Install, Verify &amp; Rollback</h2>
+        <p>Transaction-safe installer backed by <code>chezmoi</code></p>
       </div>
-      <div class="code-box">
-        <button class="btn copy-btn" id="copyBtn" type="button">Copy</button>
-        <pre id="installCmd">git clone https://github.com/jpm-mendez/cachy-os.git
+      <div class="docs-stack">
+        <div class="code-box">
+          <span class="code-label">1. Clone &amp; inspect the plan</span>
+          <button class="btn copy-btn" data-copy="cmd1" type="button">Copy</button>
+          <pre id="cmd1">git clone https://github.com/jpm-mendez/cachy-os.git
 cd cachy-os
 ./install.sh doctor
 ./install.sh plan --profile laptop --with shell-patch</pre>
+        </div>
+        <div class="code-box">
+          <span class="code-label">2. Apply, verify &amp; rollback if needed</span>
+          <button class="btn copy-btn" data-copy="cmd2" type="button">Copy</button>
+          <pre id="cmd2">./install.sh apply --profile laptop --with ''
+./install.sh verify
+# Roll back using the transaction ID printed during apply:
+./install.sh rollback --transaction &lt;TRANSACTION_ID&gt;</pre>
+        </div>
       </div>
+      <p class="note">For monitor scaling overrides (e.g. pinning <code>1920×1080@60</code> at <code>scale = 1</code>), place local rules in <code>~/.config/hypr/amethyst-local.lua</code> so managed files stay clean.</p>
     </section>
 
     <footer>
       <span>© 2026 John Paulo Mendez (jpm-mendez)</span>
-      <span><a href="https://github.com/jpm-mendez/cachy-os">Repository</a> · <a href="https://github.com/jpm-mendez">GitHub Profile</a></span>
+      <span><a href="https://github.com/jpm-mendez/cachy-os">Repository</a> · <a href="https://github.com/jpm-mendez/cachy-os/blob/main/docs/INSTALL.md">Full Docs</a> · <a href="https://github.com/jpm-mendez">GitHub Profile</a></span>
     </footer>
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full size screenshot">
     <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
   </div>
 
   <script>
@@ -426,11 +554,24 @@ cd cachy-os
       });
     });
 
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.shot').forEach(card => {
+          card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
+        });
+      });
+    });
+
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightboxImg');
+    const lbCap = document.getElementById('lightboxCap');
     document.querySelectorAll('.shot').forEach(fig => {
       fig.addEventListener('click', () => {
         lbImg.src = fig.dataset.full;
+        lbCap.textContent = fig.dataset.title || '';
         lb.classList.add('open');
       });
     });
@@ -439,11 +580,14 @@ cd cachy-os
       if (e.key === 'Escape') lb.classList.remove('open');
     });
 
-    document.getElementById('copyBtn').addEventListener('click', async e => {
-      const btn = e.currentTarget;
-      await navigator.clipboard.writeText(document.getElementById('installCmd').textContent);
-      btn.textContent = 'Copied!';
-      setTimeout(() => btn.textContent = 'Copy', 1400);
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        await navigator.clipboard.writeText(el.textContent);
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 1400);
+      });
     });
   </script>
 </body>
