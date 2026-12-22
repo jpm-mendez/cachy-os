@@ -6,13 +6,6 @@ A minimal monochrome Hyprland desktop built around **Caelestia Shell**, featurin
 
 **[Open the interactive showcase ↗](https://jpm-mendez.github.io/cachy-os/)** · [Install & rollback](docs/INSTALL.md) · [Shortcuts](docs/SHORTCUTS.md) · [Animated SVG banner](assets/banner/cachy-os-banner.svg)
 
-## Full Walkthrough Demo
-
-<p align="center">
-  <img src="docs/media/demo.webp" alt="Full desktop walkthrough showing Dashboard, Media, Performance, Weather, Sidebar, Utilities, Launcher, Desktop Controls, Settings, and Session menu" width="100%">
-</p>
-
-Includes clean desktop → **Dashboard** → **Media** → **Performance** → **Weather** → **Sidebar** → **Utilities** → **Launcher** → **Desktop Controls** → **Nexus Settings** → **Session / Shutdown menu**.
 
 ## Screenshots
 
