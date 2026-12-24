@@ -11,17 +11,13 @@
   scroll();
   if (!matchMedia('(pointer: fine) and (hover: hover)').matches) return;
 
-  const stage = document.querySelector('.stage');
   addEventListener('pointermove', e => {
     if (still.matches) return;
-    const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
-    root.style.setProperty('--px', nx.toFixed(3));
-    root.style.setProperty('--py', ny.toFixed(3));
-    stage.style.setProperty('--sry', `${(nx * 7).toFixed(2)}deg`);
-    stage.style.setProperty('--srx', `${(-ny * 5).toFixed(2)}deg`);
+    root.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3));
+    root.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
   }, { passive: true });
 
-  document.querySelectorAll('.shot, .arch-card, .key-card').forEach(card => {
+  document.querySelectorAll('.arch-card, .key-card').forEach(card => {
     card.classList.add('tilt');
     const max = card.classList.contains('key-card') ? 6 : 8;
     card.addEventListener('pointermove', e => {

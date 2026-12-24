@@ -46,7 +46,8 @@
     const linear = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
       .map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
     const [l, a, b] = toLab(linear);
-    return gamut(Math.max(.72, Math.min(.88, l)), Math.max(.14, Math.hypot(a, b)), Math.atan2(b, a));
+    const chroma = Math.hypot(a, b); // a grey theme stays grey
+    return gamut(Math.max(.72, Math.min(.88, l)), chroma < .03 ? chroma : Math.max(.14, chroma), Math.atan2(b, a));
   };
   const mix = (from, to, t) => {
     const d = Math.atan2(Math.sin(to.hue - from.hue), Math.cos(to.hue - from.hue));
@@ -55,10 +56,19 @@
   };
 
   // Portfolio project accents (projectOrder.json), one per page section.
+  // The showcase (#demo) follows the chosen theme instead.
   const stops = [
-    ['.hero', '#FF3DCC'], ['#demo', '#39C5BB'], ['#screenshots', '#00DDF5'],
+    ['#demo', '#39C5BB'],
     ['#stack', '#FF8B3D'], ['#shortcuts', '#AD62FF'], ['#install', '#5CE1E6'], ['footer', '#FFDC32'],
   ].map(([sel, hex]) => ({ el: document.querySelector(sel), pigment: derive(hex) })).filter(s => s.el);
+
+  const showcase = stops.find(s => s.el.id === 'demo');
+  const followTheme = () => {
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    if (showcase && /^#[0-9a-f]{6}$/i.test(accent)) showcase.pigment = derive(accent);
+  };
+  addEventListener('themechange', followTheme);
+  followTheme();
 
   /* ---------- shaders ---------- */
   const vertex = `#version 300 es
@@ -253,6 +263,8 @@
 
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || !fine.matches || still.matches) return;
+    // The intro has its own lens instead of the trail.
+    if (e.target instanceof Element && e.target.closest('#intro, header')) { if (known || frame) leave(); return; }
     const now = performance.now();
     if (!current) current = sectionPigment();
     if (now - lastMove > 250) { queue = []; previous = null; if (known) known = false; }
