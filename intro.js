@@ -1,12 +1,10 @@
-// Theme picker, the ribbon text that names the theme, and the cursor lens.
+// Theme picker, the travel title, and the cursor lens.
 (() => {
   const root = document.documentElement;
   const header = document.querySelector('header');
   const intro = document.getElementById('intro');
   const lens = document.querySelector('.lens');
   const swatches = [...document.querySelectorAll('.swatch')];
-  const names = [...Array(2)].map(() => '<span><b></b> / CACHYOS /</span>'.repeat(4)).join('');
-  document.querySelector('.ribbon div').innerHTML = names;
 
   const apply = button => {
     swatches.forEach(b => {
@@ -16,7 +14,6 @@
     root.style.setProperty('--accent', button.dataset.color);
     root.style.setProperty('--accent-soft', button.dataset.soft);
     document.querySelector('.travel-title span').textContent = button.title;
-    document.querySelectorAll('.ribbon b').forEach(b => { b.textContent = button.title.toUpperCase(); });
     document.title = `CachyOS ${button.title}`;
     dispatchEvent(new Event('themechange'));
     try { localStorage.setItem('theme', button.title); } catch {}
