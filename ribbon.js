@@ -148,7 +148,7 @@
   scene.addEventListener('load', () => {
     document.fonts.load('500 132px "Ribbon Inter"').catch(() => {}).then(build);
   });
-  scene.src = 'media/scene.webp?v=11';
+  scene.src = 'media/scene.webp?v=12';
   addEventListener('themechange', wake);
   addEventListener('resize', wake, { passive: true });
   addEventListener('scroll', wake, { passive: true });
