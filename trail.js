@@ -55,17 +55,11 @@
       from.chroma + (to.chroma - from.chroma) * t, from.hue + d * t);
   };
 
-  // Portfolio project accents (projectOrder.json), one per page section.
-  // The showcase (#demo) follows the chosen theme instead.
-  const stops = [
-    ['#demo', '#39C5BB'],
-    ['#stack', '#FF8B3D'], ['#shortcuts', '#AD62FF'], ['#install', '#5CE1E6'], ['footer', '#FFDC32'],
-  ].map(([sel, hex]) => ({ el: document.querySelector(sel), pigment: derive(hex) })).filter(s => s.el);
-
-  const showcase = stops.find(s => s.el.id === 'demo');
+  // Trail colour is the chosen theme, everywhere on the page.
+  let theme = null;
   const followTheme = () => {
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-    if (showcase && /^#[0-9a-f]{6}$/i.test(accent)) showcase.pigment = derive(accent);
+    theme = derive(accent);
   };
   addEventListener('themechange', followTheme);
   followTheme();
@@ -202,21 +196,12 @@
     if (!gl.isContextLost()) wipe();
   };
 
-  const sectionPigment = () => {
-    const line = innerHeight * .5;
-    let pick = stops[0].pigment;
-    for (const s of stops) if (s.el.getBoundingClientRect().top <= line) pick = s.pigment;
-    // The footer never reaches mid-screen, so take it at the very bottom.
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) pick = stops.at(-1).pigment;
-    return pick;
-  };
-
   const tick = stamp => {
     frame = requestAnimationFrame(tick);
     if (gl.isContextLost()) return;
     const dt = last ? Math.max(0, Math.min(.05, (stamp - last) / 1000)) : 1 / 60;
     last = stamp; clock += dt;
-    const goal = sectionPigment();
+    const goal = theme;
     current = current ? mix(current, goal, -Math.expm1(-dt / .28)) : goal;
     const now = performance.now();
     const t = Math.max(0, Math.min(1, ((now - lastMove) / 1000 - .08) / .16));
@@ -264,9 +249,9 @@
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || !fine.matches || still.matches) return;
     // The intro has its own lens instead of the trail.
-    if (e.target instanceof Element && e.target.closest('#intro, header')) { if (known || frame) leave(); return; }
+    if (e.target instanceof Element && e.target.closest('#intro')) { if (known || frame) leave(); return; }
     const now = performance.now();
-    if (!current) current = sectionPigment();
+    if (!current) current = theme;
     if (now - lastMove > 250) { queue = []; previous = null; if (known) known = false; }
     lastMove = now;
     for (const s of (e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e])) {

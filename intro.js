@@ -15,6 +15,7 @@
     });
     root.style.setProperty('--accent', button.dataset.color);
     root.style.setProperty('--accent-soft', button.dataset.soft);
+    document.querySelector('.travel-title span').textContent = button.title;
     document.querySelectorAll('.ribbon b').forEach(b => { b.textContent = button.title.toUpperCase(); });
     document.title = `CachyOS ${button.title}`;
     dispatchEvent(new Event('themechange'));
@@ -25,7 +26,8 @@
   swatches.forEach(b => b.addEventListener('click', () => apply(b)));
   apply(swatches.find(b => b.title === saved) || swatches[0]);
 
-  const top = () => header.classList.toggle('over', scrollY < intro.offsetHeight - 62);
+  const demo = document.getElementById('demo');
+  const top = () => header.classList.toggle('over', demo.getBoundingClientRect().top > 62);
   addEventListener('scroll', top, { passive: true });
   addEventListener('resize', top, { passive: true });
   top();
@@ -34,12 +36,12 @@
   let at = null;
   const move = () => {
     const el = at && document.elementFromPoint(at.x, at.y);
-    const on = !!el && fine.matches && !!el.closest('#intro, header') && intro.getBoundingClientRect().bottom > at.y
+    const on = !!el && fine.matches && !(intro.style.opacity && +intro.style.opacity < .5) && !!el.closest('#intro, header') && intro.getBoundingClientRect().bottom > at.y
       && !el.closest('a, button, .swatches');
     lens.classList.toggle('on', on);
     if (at) lens.style.translate = `${at.x}px ${at.y}px`;
   };
   addEventListener('pointermove', e => { at = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null; move(); }, { passive: true });
-  addEventListener('scroll', move, { passive: true });
+  addEventListener('scroll', () => requestAnimationFrame(move), { passive: true });
   document.addEventListener('pointerleave', () => { at = null; move(); });
 })();

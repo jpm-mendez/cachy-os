@@ -248,13 +248,14 @@
       .nav-links { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="depth.css" />
-  <link rel="stylesheet" href="reel.css" />
-  <link rel="stylesheet" href="intro.css" />
+  <link rel="stylesheet" href="depth.css?v=7" />
+  <link rel="stylesheet" href="reel.css?v=7" />
+  <link rel="stylesheet" href="intro.css?v=7" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="scene" aria-hidden="true"><i class="glow a"></i><i class="glow b"></i><i class="glow c"></i><i class="floor"></i><i class="grain"></i></div>
+  <canvas id="world" aria-hidden="true"></canvas>
   <canvas id="cursorTrail" aria-hidden="true"></canvas>
   <header>
     <div class="wrap nav">
@@ -279,9 +280,10 @@
     </div>
   </header>
 
+  <div class="journey">
   <section id="intro" class="intro">
     <div class="ribbon" aria-hidden="true"><div></div></div>
-    <div class="art"><img src="media/wallpaper.webp" alt="Monochrome portrait wallpaper" /><i></i></div>
+    <div class="art"><img src="media/portrait.webp?v=7" alt="Monochrome portrait wallpaper" /><i></i></div>
     <div class="intro-copy">
       <h1>Get the dotfiles.</h1>
       <p>Thanks for visiting my desktop.</p>
@@ -291,6 +293,8 @@
       </div>
     </div>
   </section>
+  <p class="travel-title" aria-hidden="true">CachyOS <span></span></p>
+  </div>
   <div class="lens" aria-hidden="true"></div>
 
   <main id="top" class="wrap">
@@ -429,9 +433,11 @@ cd cachy-os
       revealTargets.forEach(el => el.classList.add('in'));
     }
   </script>
-  <script src="intro.js"></script>
-  <script src="depth.js"></script>
-  <script src="reel.js"></script>
-  <script src="trail.js"></script>
+  <script src="intro.js?v=7"></script>
+  <script src="world.js?v=7"></script>
+  <script src="journey.js?v=7"></script>
+  <script src="depth.js?v=7"></script>
+  <script src="reel.js?v=7"></script>
+  <script src="trail.js?v=7"></script>
 </body>
 </html>
