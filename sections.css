@@ -1,0 +1,35 @@
+/* Text sections: flat black, type and hairlines only. */
+html { background: var(--bg); }
+body { background: transparent; position: relative; isolation: isolate; }
+header { background: rgba(5,5,7,.86); }
+#cursorTrail { z-index: 110; }
+code { background: none; border: 0; padding: 0; color: var(--text); }
+
+#stack, #shortcuts, #install { padding-top: 96px; }
+.section-head { display: block; margin-bottom: 36px; }
+.section-head h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+.section-head p { margin-top: 10px; font-size: 15px; }
+
+.arch-grid { grid-template-columns: repeat(4, 1fr); gap: 0 32px; }
+.arch-card { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 18px 0 28px; }
+.arch-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+.arch-card p { font-size: 14px; line-height: 1.65; }
+
+.keys-grid { grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+.key-card { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 15px 0; font-size: 14px; }
+kbd { background: none; border: 0; padding: 0; font-size: 12.5px; color: var(--muted); }
+
+.docs-stack { gap: 0; }
+.code-box { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 20px 0 28px; overflow: visible; }
+.code-box pre { overflow-x: auto; }
+.copy-btn { top: 12px; right: 0; background: none; }
+.btn:hover { transform: none; }
+.note { line-height: 1.65; max-width: 70ch; }
+
+@media (max-width: 1000px) {
+  .arch-grid { grid-template-columns: repeat(2, 1fr); }
+  .keys-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .arch-grid, .keys-grid { grid-template-columns: 1fr; }
+}
